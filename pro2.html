@@ -1,0 +1,258 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	</head>
+	<body>
+		<script type="text/javascript">
+v_sw1=0;
+v_sw3=0;
+v_sw4=0;
+v_sw5=0;
+v_sw6=0;
+function update_all() {
+	sw1(0);
+	sw3(0);
+	sw4(0);
+	sw5(0);
+	sw6(0);
+}
+function set_keystate(n, v) {
+	document.getElementById('d_'+n).style.marginTop    = v ? "0" : "1em";
+	document.getElementById('d_'+n).style.marginBottom = v ? "1em" : "0";
+	document.getElementById('d_'+n).innerHTML = v ? "on" : "off";
+}
+
+function update_win() {
+	s1_win = v_sw1==2 ? "<br/>Cmd" : "<br/>Win";
+	s4_win1 = v_sw4 ? "<br/>Fn" : s1_win;
+	s1_alt = v_sw1==2 ? "<br/>Opt" : "<br/>Alt";
+	s5_win1 = v_sw5 ? s1_alt : s4_win1;
+	s5_alt1 = v_sw5 ? s4_win1 : s1_alt;
+	s5_win2 = v_sw5 ? s1_alt : s1_win;
+	s5_alt2 = v_sw5 ? s1_win : s1_alt;
+	document.getElementById('k_win1').innerHTML = s5_win1;
+	document.getElementById('k_win2').innerHTML = s5_win2;
+	document.getElementById('k_alt1').innerHTML = s5_alt1;
+	document.getElementById('k_alt2').innerHTML = s5_alt2;
+}
+
+function sw1(v) {
+	v_sw1 ^= v;
+	if(v_sw1==3) v_sw1 = v;
+	set_keystate("sw1", v_sw1 & 1);
+	set_keystate("sw2", v_sw1 & 2);
+	update_win();
+	lite = v_sw1==1 || v_sw1==2;
+	mac = v_sw1==2;
+	document.getElementById('k_lite_c').innerHTML = !lite ? '' : 'Caps';
+	document.getElementById('k_lite_a').innerHTML = !lite ? '' : '*';
+	document.getElementById('k_lite_s').innerHTML = !lite ? '' : '/';
+	document.getElementById('k_lite_e').innerHTML = !lite ? '' : 'Enter';
+	document.getElementById('k_lite_p').innerHTML = !lite ? '' : '+';
+	document.getElementById('k_lite_m').innerHTML = !lite ? '' : '-';
+	//
+	document.getElementById('k_power').innerHTML = !mac ? '' : 'Power';
+	document.getElementById('k_vol_0').innerHTML = !mac ? '' : 'Vol Dn';
+	document.getElementById('k_vol_1').innerHTML = !mac ? '' : 'Vol Up';
+	document.getElementById('k_vol_2').innerHTML = !mac ? '' : 'Mute';
+	document.getElementById('k_vol_3').innerHTML = !mac ? '' : 'Eject';
+	//
+	document.getElementById('k_stop').innerHTML = v_sw1==0 ? 'Stop' : '';
+	sw3(0);
+
+	document.getElementById('mode').innerHTML = v_sw1==0 ? "HHK モード" : v_sw1==1 ? "Lite拡張モード" : v_sw1==2 ? "Macintoshモード" : "";
+}
+function sw3(v) {
+	v_sw3 ^= v;
+	x = v_sw3 & (v_sw1!=2);
+	document.getElementById('k_del').innerHTML = x ? "<br/>BS" : "<br/>Delete";
+	document.getElementById('k_del_bs').innerHTML = v_sw1==2 ? "Clear" : v_sw3 ? "" : "BS";
+	set_keystate("sw3", v_sw3);
+
+}
+function sw4(v) {
+	v_sw4 ^= v;
+	update_win();
+	set_keystate("sw4", v_sw4);
+
+}
+function sw5(v) {
+	v_sw5 ^= v;
+	update_win();
+	set_keystate("sw5", v_sw5);
+
+}
+function sw6(v) {
+	v_sw6 ^= v;
+	set_keystate("sw6", v_sw6);
+	document.getElementById('wakeup').innerHTML = v_sw6 ? "Wake up 有効" : "Wake up 無効";
+}
+function toggle_modelist() {
+	document.getElementById('modelist').style.display = 'none';
+}
+window.onload = update_all;
+	</script>
+
+	<style type="text/css">
+.keyboard {
+	width: 1050px;
+	display: flex;
+	flex-flow: column;
+	justify-content: space-between;
+	/*
+	   text-align: justify;
+	   text-justify: inter-ideograph;
+	 */
+}
+.keyboard .kbline {
+	width: 1050px;
+	display: flex;
+	justify-content: space-between;
+}
+.keyboard .kbline div {
+	border: 1px solid grey;
+	/* float: left; */
+	display: inline-block;
+	text-align: center;
+	width: 66px;
+	height: 66px;
+	/*padding-top: 2px;*/
+	margin-left: 1px;
+	margin-right: 1px;
+	margin-top: 2px;
+	margin-bottom: 2px;
+	border-radius: 8px;
+	/*padding: none;*/
+}
+.keyboard .kbline .top { width: 50px; height: 45px; padding: 0; margin-bottom: -1px; margin-top: -1px }
+.keyboard .kbline .bottom { width: 64px; margin: 0; border: none; padding: 0; font-size: 70% }
+.keyboard .kbline .key1 { width: 101px; }
+.keyboard .kbline .key1 .top { width: 85px; }
+.keyboard .kbline .key2 { width: 117px }
+.keyboard .kbline .key2 .top { width: 101px }
+.keyboard .kbline .key3 { width: 155px }
+.keyboard .kbline .key3 .top { width: 139px }
+.keyboard .kbline .key4 { width: 416px }
+.keyboard .kbline .key4 .top { width: 400px }
+.keyboard .kbline .space1 { width: 97px; border: none; }
+.keyboard .kbline .space2 { width: 179px; border: none; text-align: center; font-size: 140% }
+
+.switchblock { text-align: center; border: 1px grey solid }
+.switchblock .swlabel { }
+.switchblock .swimage { background-color: white; border: 1px grey solid }
+.switchblock .swimage div { border: 1px grey solid; padding: 0; margin: 0; border-radius: 4px }
+	</style>
+
+	<div class="keyboard">
+		<div class="kbline">
+		<div><div class="top"><br/>Esc</div><div class="bottom" id="k_power"></div></div>
+		<div><div class="top">!<br/>1</div><div class="bottom">F1</div></div>
+		<div><div class="top">@<br/>2</div><div class="bottom">F2</div></div>
+		<div><div class="top">#<br/>3</div><div class="bottom">F3</div></div>
+		<div><div class="top">$<br/>4</div><div class="bottom">F4</div></div>
+		<div><div class="top">%<br/>5</div><div class="bottom">F5</div></div>
+		<div><div class="top">^<br/>6</div><div class="bottom">F6</div></div>
+		<div><div class="top">&amp;<br/>7</div><div class="bottom">F7</div></div>
+		<div><div class="top">*<br/>8</div><div class="bottom">F8</div></div>
+		<div><div class="top">(<br/>9</div><div class="bottom">F9</div></div>
+		<div><div class="top">)<br/>0</div><div class="bottom">F10</div></div>
+		<div><div class="top">_<br/>-</div><div class="bottom">F11</div></div>
+		<div><div class="top">+<br/>=</div><div class="bottom">F12</div></div>
+		<div><div class="top">|<br/>\</div><div class="bottom">Ins</div></div>
+		<div><div class="top">~<br/>`</div><div class="bottom">Del</div></div>
+		<br/><!-- newline -->
+		</div>
+
+		<div class="kbline">
+		<div class="key1"><div class="top"><br/>Tab</div><div class="bottom" id="k_lite_c"></div></div>
+		<div><div class="top"><br/>Q</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>W</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>E</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>R</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>T</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>Y</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>U</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>I</div><div class="bottom">Psc/SRq</div></div>
+		<div><div class="top"><br/>O</div><div class="bottom">ScrLk</div></div>
+		<div><div class="top"><br/>P</div><div class="bottom">Pus/Brk</div></div>
+		<div><div class="top">{<br/>[</div><div class="bottom">&uarr;</div></div>
+		<div><div class="top">}<br/>]</div><div class="bottom"></div></div>
+		<div class="key1"><div class="top" id="k_del"></div><div class="bottom" id="k_del_bs"></div></div>
+		</div>
+
+		<div class="kbline">
+		<div class="key2"><div class="top"><br/>Control</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>A</div><div class="bottom" id="k_vol_0">Vol Dn</div></div>
+		<div><div class="top"><br/>S</div><div class="bottom" id="k_vol_1">Vol Up</div></div>
+		<div><div class="top"><br/>D</div><div class="bottom" id="k_vol_2">Mute</div></div>
+		<div><div class="top"><br/><u>F</u></div><div class="bottom" id="k_vol_3">Eject</div></div>
+		<div><div class="top"><br/>G</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>H</div><div class="bottom" id="k_lite_a"></div></div>
+		<div><div class="top"><br/><u>J</u></div><div class="bottom" id="k_lite_s"></div></div>
+		<div><div class="top"><br/>K</div><div class="bottom">Home</div></div>
+		<div><div class="top"><br/>L</div><div class="bottom">PgUp</div></div>
+		<div><div class="top">:<br/>;</div><div class="bottom">&larr;</div></div>
+		<div><div class="top">"<br/>'</div><div class="bottom">&rarr;</div></div>
+		<div class="key3"><div class="top"><br/>Return</div><div class="bottom" id="k_lite_e"></div></div>
+		</div>
+
+		<div class="kbline">
+		<div class="key3"><div class="top"><br/>Shift</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>Z</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>X</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>C</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>V</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>B</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>N</div><div class="bottom" id="k_lite_p"></div></div>
+		<div><div class="top"><br/>M</div><div class="bottom" id="k_lite_m"></div></div>
+		<div><div class="top">&lt;<br/>,</div><div class="bottom">End</div></div>
+		<div><div class="top">&gt;<br/>.</div><div class="bottom">PgDn</div></div>
+		<div><div class="top">?<br/>/</div><div class="bottom">&darr;</div></div>
+		<div class="key2"><div class="top"><br/>Shift</div><div class="bottom"></div></div>
+		<div><div class="top"><br/>Fn</div><div class="bottom"></div></div>
+		</div>
+
+		<div class="kbline">
+		<div class="space1"></div>
+		<div><div class="top" id="k_alt1"></div><div class="bottom"></div></div>
+		<div class="key1"><div class="top" id="k_win1"></div><div class="bottom"></div></div>
+		<div class="key4"><div class="top"><br/></div><div class="bottom"></div></div>
+		<div class="key1"><div class="top" id="k_win2"></div><div class="bottom" id="k_stop"></div></div>
+		<div><div class="top" id="k_alt2"></div><div class="bottom"></div></div>
+		<div class="space2">HHKB<br/>Professional2</div>
+		</div>
+
+	</div>
+
+	<p/>
+
+	<table class="switchblock">
+		<tr>
+			<td class="swlabel" onclick="sw1(1)">SW1</td>
+			<td class="swlabel" onclick="sw1(2)">SW2</td>
+			<td class="swlabel" onclick="sw3(1)">SW3</td>
+			<td class="swlabel" onclick="sw4(1)">SW4</td>
+			<td class="swlabel" onclick="sw5(1)">SW5</td>
+			<td class="swlabel" onclick="sw6(1)">SW6</td>
+		</tr>
+		<tr>
+			<td class="swimage" onclick="sw1(1)"><div id="d_sw1"></div></td>
+			<td class="swimage" onclick="sw1(2)"><div id="d_sw2"></div></td>
+			<td class="swimage" onclick="sw3(1)"><div id="d_sw3"></div></td>
+			<td class="swimage" onclick="sw4(1)"><div id="d_sw4"></div></td>
+			<td class="swimage" onclick="sw5(1)"><div id="d_sw5"></div></td>
+			<td class="swimage" onclick="sw6(1)"><div id="d_sw6"></div></td>
+		</tr>
+	</table>
+
+	<p/>
+
+	<ul id="modelist" onclick="toggle_modelist()">
+		<li><span onclock="toggle_modelist()" id="mode"/></li>
+		<li><span onclock="toggle_modelist()" id="wakeup"/></li>
+	</ul>
+
+	</body>
+</html>
+<!-- vi: set sw=4 ts=4: -->
