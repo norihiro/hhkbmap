@@ -1,4 +1,4 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
@@ -24,13 +24,13 @@ function set_keystate(n, v) {
 }
 
 function update_win() {
-	s1_win = v_sw1==2 ? "<br/>Cmd" : "<br/>Win";
-	s4_win1 = v_sw4 ? "<br/>Fn" : s1_win;
-	s1_alt = v_sw1==2 ? "<br/>Opt" : "<br/>Alt";
-	s5_win1 = v_sw5 ? s1_alt : s4_win1;
-	s5_alt1 = v_sw5 ? s4_win1 : s1_alt;
-	s5_win2 = v_sw5 ? s1_alt : s1_win;
-	s5_alt2 = v_sw5 ? s1_win : s1_alt;
+	let s1_win = v_sw1==2 ? "<br/>Cmd" : "<br/>Win";
+	let s4_win1 = v_sw4 ? "<br/>Fn" : s1_win;
+	let s1_alt = v_sw1==2 ? "<br/>Opt" : "<br/>Alt";
+	let s5_win1 = v_sw5 ? s1_alt : s4_win1;
+	let s5_alt1 = v_sw5 ? s4_win1 : s1_alt;
+	let s5_win2 = v_sw5 ? s1_alt : s1_win;
+	let s5_alt2 = v_sw5 ? s1_win : s1_alt;
 	document.getElementById('k_win1').innerHTML = s5_win1;
 	document.getElementById('k_win2').innerHTML = s5_win2;
 	document.getElementById('k_alt1').innerHTML = s5_alt1;
@@ -43,8 +43,8 @@ function sw1(v) {
 	set_keystate("sw1", v_sw1 & 1);
 	set_keystate("sw2", v_sw1 & 2);
 	update_win();
-	lite = v_sw1==1 || v_sw1==2;
-	mac = v_sw1==2;
+	let lite = v_sw1==1 || v_sw1==2;
+	let mac = v_sw1==2;
 	document.getElementById('k_lite_c').innerHTML = !lite ? '' : 'Caps';
 	document.getElementById('k_lite_a').innerHTML = !lite ? '' : '*';
 	document.getElementById('k_lite_s').innerHTML = !lite ? '' : '/';
@@ -249,8 +249,8 @@ window.onload = update_all;
 	<p/>
 
 	<ul id="modelist" onclick="toggle_modelist()">
-		<li><span onclock="toggle_modelist()" id="mode"/></li>
-		<li><span onclock="toggle_modelist()" id="wakeup"/></li>
+		<li><span onclick="toggle_modelist()" id="mode"></span></li>
+		<li><span onclick="toggle_modelist()" id="wakeup"></span></li>
 	</ul>
 
 	</body>
