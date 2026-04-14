@@ -10,12 +10,13 @@ v_sw3=0;
 v_sw4=0;
 v_sw5=0;
 v_sw6=0;
-function update_all() {
-	sw1(0);
-	sw3(0);
-	sw4(0);
-	sw5(0);
-	sw6(0);
+function on_load() {
+	const params = new URLSearchParams(window.location.search);
+	sw1(parseInt(params.get('sw1')) || 0);
+	sw3(parseInt(params.get('sw3')) || 0);
+	sw4(parseInt(params.get('sw4')) || 0);
+	sw5(parseInt(params.get('sw5')) || 0);
+	sw6(parseInt(params.get('sw6')) || 0);
 }
 function set_keystate(n, v) {
 	document.getElementById('d_'+n).style.marginTop    = v ? "0" : "1em";
@@ -37,12 +38,24 @@ function update_win() {
 	document.getElementById('k_alt2').innerHTML = s5_alt2;
 }
 
+function update_query() {
+	let params = new URLSearchParams();
+	if (v_sw1) params.set('sw1', v_sw1);
+	if (v_sw3) params.set('sw3', v_sw3);
+	if (v_sw4) params.set('sw4', v_sw4);
+	if (v_sw5) params.set('sw5', v_sw5);
+	if (v_sw6) params.set('sw6', v_sw6);
+	let newurl = window.location.pathname + '?' + params.toString();
+	history.replaceState(null, '', newurl);
+}
+
 function sw1(v) {
 	v_sw1 ^= v;
 	if(v_sw1==3) v_sw1 = v;
 	set_keystate("sw1", v_sw1 & 1);
 	set_keystate("sw2", v_sw1 & 2);
 	update_win();
+	update_query();
 	let lite = v_sw1==1 || v_sw1==2;
 	let mac = v_sw1==2;
 	document.getElementById('k_lite_c').innerHTML = !lite ? '' : 'Caps';
@@ -69,29 +82,33 @@ function sw3(v) {
 	document.getElementById('k_del').innerHTML = x ? "<br/>BS" : "<br/>Delete";
 	document.getElementById('k_del_bs').innerHTML = v_sw1==2 ? "Clear" : v_sw3 ? "" : "BS";
 	set_keystate("sw3", v_sw3);
+	update_query();
 
 }
 function sw4(v) {
 	v_sw4 ^= v;
 	update_win();
 	set_keystate("sw4", v_sw4);
+	update_query();
 
 }
 function sw5(v) {
 	v_sw5 ^= v;
 	update_win();
 	set_keystate("sw5", v_sw5);
+	update_query();
 
 }
 function sw6(v) {
 	v_sw6 ^= v;
 	set_keystate("sw6", v_sw6);
+	update_query();
 	document.getElementById('wakeup').innerHTML = v_sw6 ? "Wake up 有効" : "Wake up 無効";
 }
 function toggle_modelist() {
 	document.getElementById('modelist').style.display = 'none';
 }
-window.onload = update_all;
+window.onload = on_load;
 	</script>
 
 	<style type="text/css">
